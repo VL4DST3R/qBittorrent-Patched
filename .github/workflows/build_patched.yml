@@ -79,11 +79,15 @@ jobs:
 
       - name: Download upstream source
         run: |
+          # Save our workflow file
+          Move-Item ".github" ".github-backup" -Force
           Invoke-WebRequest -Uri "https://github.com/qbittorrent/qBittorrent/archive/release-${{ matrix.version }}.tar.gz" -OutFile "qbt.tar.gz"
           tar -xf qbt.tar.gz
           Move-Item "qBittorrent-release-${{ matrix.version }}/*" . -Force
           Remove-Item "qBittorrent-release-${{ matrix.version }}" -Recurse -Force
           Remove-Item "qbt.tar.gz" -Force
+          # Restore our workflow file
+          Move-Item ".github-backup" ".github" -Force
         shell: pwsh
 
       - name: Determine qBittorrent version
