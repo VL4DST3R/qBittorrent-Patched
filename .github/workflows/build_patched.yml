@@ -99,7 +99,8 @@ jobs:
 
       - name: Apply sequential download patch
         run: |
-          git apply sequential-defaults.patch
+          (Get-Content "src/base/bittorrent/addtorrentparams.h") -replace 'bool sequential = false', 'bool sequential = true' | Set-Content "src/base/bittorrent/addtorrentparams.h"
+          (Get-Content "src/base/bittorrent/addtorrentparams.h") -replace 'bool firstLastPiecePriority = false', 'bool firstLastPiecePriority = true' | Set-Content "src/base/bittorrent/addtorrentparams.h"
         shell: pwsh
 
       - name: Setup MSVC Developer Command Prompt
