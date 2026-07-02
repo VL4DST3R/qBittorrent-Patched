@@ -211,18 +211,11 @@ jobs:
       - name: Fix CMakeLists.txt for v5.1.4 (ZLIB shim)
         if: ${{ matrix.version == '5.1.4' }}
         run: |
-          python -c "
-          path = 'src/base/CMakeLists.txt'
-          with open(path) as f:
-              content = f.read()
-          content = content.replace(
-              'target_link_libraries(qbt_base',
-              'find_package(ZLIB REQUIRED)\ntarget_link_libraries(qbt_base'
-          )
-          with open(path, 'w') as f:
-              f.write(content)
-          print('Applied ZLIB shim for v5.1.4')
-          "
+          $target = '$<IF:$<TARGET_EXISTS:ZLIB::ZLIB>,ZLIB::ZLIB,ZLIB::ZLIBSTATIC>'
+          $content = Get-Content 'src/base/CMakeLists.txt' -Raw
+          $content = $content -replace 'ZLIB::ZLIB', $target
+          $content | Out-File 'src/base/CMakeLists.txt' -Encoding UTF8
+          Write-Host 'Applied ZLIB shim for v5.1.4'
         shell: pwsh
 
       - name: Build qBittorrent
