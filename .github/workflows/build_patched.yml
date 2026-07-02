@@ -216,8 +216,8 @@ jobs:
           with open(path) as f:
               content = f.read()
           content = content.replace(
-              'ZLIB::ZLIB',
-              'zlib::zlib'
+              'target_link_libraries(qbt_base',
+              'find_package(ZLIB REQUIRED)\ntarget_link_libraries(qbt_base'
           )
           with open(path, 'w') as f:
               f.write(content)
