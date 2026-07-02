@@ -210,13 +210,12 @@ jobs:
         if: ${{ matrix.version == '5.1.4' }}
         run: |
           python -c "
-          import re
           path = 'src/base/CMakeLists.txt'
           with open(path) as f:
               content = f.read()
           content = content.replace(
-              'target_link_libraries(qbt_base PRIVATE ZLIB::ZLIB)',
-              'find_package(ZLIB REQUIRED)\n  target_link_libraries(qbt_base PRIVATE ZLIB::ZLIB)'
+              'ZLIB::ZLIB',
+              'zlib::zlib'
           )
           with open(path, 'w') as f:
               f.write(content)
