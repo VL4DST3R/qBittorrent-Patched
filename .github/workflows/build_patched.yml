@@ -45,6 +45,7 @@ jobs:
           VERSION=""
           if [ -z "${{ github.event.inputs.versions }}" ]; then
             VERSION=$(curl -s "https://api.github.com/repos/qbittorrent/qBittorrent/releases" | grep '"tag_name"' | head -1 | cut -d'"' -f4)
+            VERSION=${VERSION#release-}
             VERSION=${VERSION#v}
             echo "Latest official release: $VERSION"
           fi
