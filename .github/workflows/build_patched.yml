@@ -38,6 +38,8 @@ jobs:
     outputs:
       version: ${{ steps.determine.outputs.version }}
       skip: ${{ steps.check.outputs.skip }}
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Determine version to build
         id: determine
@@ -55,7 +57,7 @@ jobs:
         id: check
         run: |
           TAG="release-${{ steps.determine.outputs.version }}-patched"
-          EXISTING=$(curl -s "https://api.github.com/repos/${{ github.repository }}/releases/tags/$TAG")
+          EXISTING=$(curl -s -H "Authorization: token $GITHUB_TOKEN" "https://api.github.com/repos/${{ github.repository }}/releases/tags/$TAG")
           if echo "$EXISTING" | grep -q '"tag_name"'; then
             echo "Release $TAG already exists"
             echo "skip=true" >> "$GITHUB_OUTPUT"
