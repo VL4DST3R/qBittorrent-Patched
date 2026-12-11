@@ -18,7 +18,7 @@ A single patch modifies `src/base/bittorrent/addtorrentparams.h`, changing the d
 
 [![Build Status](https://github.com/VL4DST3R/qBittorrent-Patched/actions/workflows/build_patched.yml/badge.svg)](https://github.com/VL4DST3R/qBittorrent-Patched/actions)
 ********************************
-### Description:
+### Original Description:
 qBittorrent is a bittorrent client programmed in C++ / Qt that uses
 libtorrent (sometimes called libtorrent-rasterbar) by Arvid Norberg.
 
