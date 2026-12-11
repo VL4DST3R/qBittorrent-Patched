@@ -16,6 +16,8 @@ In the official release, the "Sequential download" and "First/last piece priorit
 **How it works:**
 A single patch modifies `src/base/bittorrent/addtorrentparams.h`, changing the default values of `sequential` and `firstLastPiecePriority` from `false` to `true`. This is a 2-line change - no UI modifications required.
 
+> Practical answer to [qbittorrent/qBittorrent#164](https://github.com/qbittorrent/qBittorrent/issues/164#issuecomment-7623821322) - As someone put it: *"Give people what they want."* It was first requested in ~2012 and is still unresolved as of me writing this. If this ever gets adopted officially, "closes" the #164 saga. (It won't.) Until then, you're welcome.
+
 [![Build Status](https://github.com/VL4DST3R/qBittorrent-Patched/actions/workflows/build_patched.yml/badge.svg)](https://github.com/VL4DST3R/qBittorrent-Patched/actions)
 ********************************
 ### Original Description:
