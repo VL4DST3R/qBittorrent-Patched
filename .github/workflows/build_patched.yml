@@ -297,6 +297,7 @@ jobs:
           name: qBittorrent v${{ steps.version.outputs.qbittorrent_version }}-patched
           tag_name: release-${{ steps.version.outputs.qbittorrent_version }}-patched
           files: qBittorrent-Patched_Setup.exe
+          prerelease: ${{ contains(steps.version.outputs.qbittorrent_version, 'beta') || contains(steps.version.outputs.qbittorrent_version, 'rc') || contains(steps.version.outputs.qbittorrent_version, 'alpha') }}
           body: "Sequential download and first/last piece priority enabled by default.\n\nSource: https://github.com/qbittorrent/qBittorrent/releases/tag/release-${{ steps.version.outputs.qbittorrent_version }}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
